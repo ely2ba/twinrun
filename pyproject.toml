@@ -1,0 +1,28 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "twinrun"
+version = "0.1.0"
+description = "Finds silent bugs in model training, by running the same training twice in two ways that should give the same result."
+readme = "README.md"
+license = "Apache-2.0"
+requires-python = ">=3.10"
+dependencies = ["numpy"]
+authors = [{ name = "ely2ba" }]
+keywords = ["training", "debugging", "pytorch", "transformers", "lightning", "keras", "jax", "optax", "checkpoint"]
+
+[project.scripts]
+twinrun = "twinrun.__main__:main"
+
+[project.optional-dependencies]
+test = ["pytest", "torch"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/twinrun"]
+
+[tool.ruff]
+line-length = 132
+lint.select = ["E", "F", "I", "W"]
+
